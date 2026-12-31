@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>lifting the state up</title>
+  </head>
+
+  <body>
+   
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+      //App component - parent//
+      const App = () =>{
+       const [count, setCount] = React.useState(0);
+       const incermentCount = () => {
+          setCount(count + 1);
+       };
+       return(
+          <>
+            <Counter incerment={incermentCount}/>
+            <Display count={count}/>
+          </>
+        );
+      };
+
+
+     //Counter component - child with props//
+      const Counter = ({incerment})=>{
+        return(
+          <button onClick={increment}>Increment</button>
+        );
+      }; 
+
+
+      //Display component - child with props//
+      const Display = ({count})=>{ 
+        return(
+          <h1> Count: {count}</h1>
+        );
+      }; 
+
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

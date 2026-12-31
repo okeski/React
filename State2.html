@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Multiple state</title>
+  </head>
+
+  <body>
+   
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+      //App component with multiple states//
+      const App = () =>{
+        const waterAmount = 10;
+
+        const [growthPlant1, setGrowthPlant1] = React.useState(0);
+        const [growthPlant2, setGrowthPlant2] = React.useState(0);
+
+        const handleWaterClickPlant1 = () => {
+          setGrowthPlant1(growthPlant1 + waterAmount);
+        };
+
+        const handleWaterClickPlant2 = () => {
+          setGrowthPlant1(growthPlant2 + waterAmount);
+        };
+
+
+        return(
+          <>
+            <div>
+              <h1>Garden Nuturing</h1>
+              <h2>Plant 1 Growth Leve: {growthPlant1}</h2>
+              <button onClick={handleWaterClickPlant1}>Water Plant 1</button>
+            </div>
+
+            <div>
+              <h1>Garden Nuturing</h1>
+              <h2>Plant 2 Growth Leve: {growthPlant2}</h2>
+              <button onClick={handleWaterClickPlant2}>Water Plant 2</button>
+            </div>
+            
+          </>
+        );
+      };
+
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

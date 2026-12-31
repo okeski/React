@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+
+  <body>
+    //container to be rendered//
+    <div class="js-container"></div>
+
+    //files to load react external lib//
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    //files to load babel for JSX processing//
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      const button = <button>Submit</button>
+      const paragraph = <p>React is awesome! </p>
+
+      const div = ( //Rendering multiple elements in a single div//
+        <div>
+          <button>Submit</button>
+          <p>React is awesome! {8}</p>
+        </div>
+      );
+
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(div)
+    </script>
+  </body>
+</html>

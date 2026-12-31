@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chat Bot 3i...m </title>
+  </head>
+
+  <body>
+  
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script> 
+    
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function ChatInput({chatMessages, setChatMessages}) {
+
+        const [inputText, setInputText] = React.useState('');
+
+        const [isLoading, setIsLoading] = React.useState(false);
+
+        function saveInputText(event){
+          setInputText(event.target.value);
+        }
+
+        async function sendMessage(){
+          if(isLoading || inputText === ''){
+            return;
+          }
+          // set isLoading() to true at start//
+          setIsLoading(true);
+
+          setInputText(''); // updates input after clicking
+
+          const newChatMessages = [ //save updated message in a variable
+            ...chatMessages, 
+            {
+              message: inputText,
+              sender: 'user',
+              id: crypto.randomUUID()
+            },
+            // Add loading message to the array, but remove later//
+            {
+              message: 'Loading...',
+              sender: 'robot',
+              id: crypto.randomUUID()
+            }
+          ];
+
+          setChatMessages([
+            ...newChatMessages,
+            //create a temp loading message
+            //dont save this in newChatMessages
+            // will remove later when we add response
+            {
+              message: 'Loading',
+              sender: 'robot',
+              id: crypto.randomUUID()
+            }
+          ])
+
+          const response = await Chatbot.getResponse(inputText);
+          
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: 'robot',
+              id: crypto.randomUUID()
+            }
+          ]);
+    
+          //setInputText(''); // updates the input text
+
+          //set isLoading to false after everything is done//
+          setIsLoading(false);
+        }
+
+        function handleKeyDown(event){
+          if(event.key === 'Enter'){
+            sendMessage()
+          } else if(event.key === 'Escape'){
+            setInputText('');
+          }
+        }
+
+        return (
+          <>
+            <input 
+              placeholder="Send a message to chatbot" 
+              size="40"
+              onChange={saveInputText} // runs func when change text inside the <input>//
+              onKeyDown={handleKeyDown}
+              value={inputText} // change/control the text inside the <input>//
+            />
+            <button onClick={sendMessage}>Send</button>
+          </>
+        ); 
+      }
+
+      function ChatMessage({message, sender}){ // props//
+        //const message = props.message;
+        //const sender = props.sender;
+        //const {message, sender} = props;
+
+        /*
+        if(sender === "robot"){
+          return (
+            <div>
+              <img src="robot.png" width="50"/>
+              {message}
+            </div>
+          )
+        }
+        */
+
+        return (//inserting if statement in JSX//
+          <div>
+            {sender === "robot" && (
+              <img src="robot.png" width="50"/>
+            )}
+            {message}
+            {sender === "user" && (
+              <img src="user.png" width="50"/>
+            )}
+          </div>
+        );  
+      }
+
+      // adding new messages//
+
+      function ChatMessages({chatMessages}) { //convert data into state//       
+        return(
+          <>
+            {chatMessages.map((chatMessage)=>{
+              return(
+                <ChatMessage 
+                  message={chatMessage.message}
+                  sender={chatMessage.sender}
+                  key={chatMessage.id}
+                />
+              );
+            })} 
+          </>
+        );
+
+      }
+
+      //App component//
+      function App(){ 
+
+         const [chatMessages, setChatMessages]  = React.useState([{ //
+          message: "hello chatbot",
+          sender: "user",
+          id: 'id1'
+        }, {
+          message: "Hello! How can I help you?",
+          sender: "robot",
+          id: 'id2'
+        }, {
+          message: "can you get todays date?"  ,
+          sender: "user",
+          id: 'id3'
+        }, {
+          message: "Today is October 24",
+          sender: "robot",
+          id: 'id4'
+        }]);
+       
+        //const [chatmessages, setChatMessages] = array; //array destructuring//
+
+        //const chatMessages = array[0];
+        //const setChatMessages = array[1]; //updater function//
+      
+        return( //fragments// 
+          <>
+            <ChatInput 
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            />
+            <ChatMessages 
+              chatMessages={chatMessages}
+            />
+          </>
+        );
+      }
+
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>practice</title>
+    <script type="module"></script>
+    <link rel="stylesheet" href="./index.css">
+  </head>
+
+  <body>
+  
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      //Components//
+
+      const Header = ()=>{
+        return(
+          <div>
+            <h1>Independent News</h1>
+            <h2>We're happy you trust us!</h2>
+          </div>
+        )
+      };
+
+      const ArticlePreview = (props)=>{
+        return(
+          <div className="articlePreviewWrapper">
+            <h3>{props.title}</h3>
+            <p>{props.description}</p>
+          </div>
+        )
+      };
+      
+
+      //App component//
+      function App(){ 
+        return( //fragments//
+          <div>
+            <Header />
+
+            <ArticlePreview 
+              title={'UFOs sighted'}
+              description={'Someone has sighted a UFO'}
+            />
+
+            <ArticlePreview 
+              title={'Politicians are aliens'}
+              description={'Belive it or not, they are among us.'}
+            />
+          </div>
+        );
+      }
+
+ 
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

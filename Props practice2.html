@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Default Props</title>
+  </head>
+
+  <body>
+  
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      //functions with props//
+      function Welcome(props){
+        return(
+          <>
+            <h1>Welcome {props.name}</h1>
+          </>
+        );
+      }
+
+      //default props//
+      Welcome.defaultProps = {
+        name: 'Guest'
+      }
+
+
+      //App component//
+      function App(){ 
+
+        return( //fragments//
+          <>
+            <Welcome /> 
+          </>
+        );
+      }
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

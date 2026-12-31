@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chat Bot</title>
+  </head>
+
+  <body>
+  
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      //User Details component and props//
+      function UserProfile(props){
+        return(
+          <>
+            <h2>Name: {props.name}</h2>
+            <p>Age: {props.age}</p>
+          </>
+        );
+      }
+
+
+      //App component//
+      function App(){ 
+        return( //fragments//
+          <>
+            <UserProfile name='Bob' age={30}/>
+          </>
+        );
+      }
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

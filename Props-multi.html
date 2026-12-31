@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Props multi</title>
+  </head>
+
+  <body>
+  
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      //component with multi props//
+      function Greetings(props){
+        return(
+          <>
+            <h1>Hi, {props.name}</h1>
+            <p>You're from {props.location}</p>
+          </>
+        );
+      }
+
+      function Profile(props){
+        return(
+          <>
+            <p>
+              I love {props.favouriteColor} and {props.favouriteAnimal}
+            </p>
+          </>
+        );
+      }
+
+
+      //App component//
+      function App(){ 
+        return( //fragments//
+          <>
+            <Greetings name="Adam" location="Eden" />
+            <Profile favouriteColor="green" favouriteAnimal="Rabbits"/>
+          </>
+        );
+      }
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 

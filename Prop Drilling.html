@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Default Props</title>
+  </head>
+
+  <body>
+  
+    <div class="js-container"></div>
+
+  
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      //parent component//
+      function App(){
+        const user = {name: "Alice", age: 25};
+        return(
+          <>
+            <Parent user={user} />
+          </>
+        );
+      }
+
+      //Intermediate component//
+      function Parent(props){
+        return <Child user={props.user} />;
+      }
+
+      //Deeply nested child component//
+      function Child(props){
+        return(
+          <>
+            <div>User: {props.user.name}, Age: {props.user.age}</div>
+          </>
+        );
+      }
+     
+
+       /*
+      //App component//
+      function App(){ 
+
+        return( //fragments//
+          <>
+            
+          </>
+        );
+      }
+
+      */
+
+      //sets up react//
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html> 
